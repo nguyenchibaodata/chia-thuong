@@ -1,0 +1,975 @@
+[
+  {
+    "ten": "8 người chia chung, có quản lý",
+    "input": {
+      "fund": 12345678,
+      "managerSharePct": 0,
+      "rounding": 1000,
+      "people": [
+        {
+          "id": "p1",
+          "name": "Người 1",
+          "hours": 8,
+          "coef": 2,
+          "isManager": true,
+          "bonus": 0
+        },
+        {
+          "id": "p2",
+          "name": "Người 2",
+          "hours": 7.5,
+          "coef": 1.2,
+          "isManager": false,
+          "bonus": 0
+        },
+        {
+          "id": "p3",
+          "name": "Người 3",
+          "hours": 8,
+          "coef": 1,
+          "isManager": false,
+          "bonus": 0
+        },
+        {
+          "id": "p4",
+          "name": "Người 4",
+          "hours": 5,
+          "coef": 1,
+          "isManager": false,
+          "bonus": 0
+        },
+        {
+          "id": "p5",
+          "name": "Người 5",
+          "hours": 4,
+          "coef": 0.8,
+          "isManager": false,
+          "bonus": 0
+        },
+        {
+          "id": "p6",
+          "name": "Người 6",
+          "hours": 6,
+          "coef": 1.5,
+          "isManager": false,
+          "bonus": 0
+        },
+        {
+          "id": "p7",
+          "name": "Người 7",
+          "hours": 3,
+          "coef": 1,
+          "isManager": false,
+          "bonus": 0
+        },
+        {
+          "id": "p8",
+          "name": "Người 8",
+          "hours": 6.5,
+          "coef": 0.9,
+          "isManager": false,
+          "bonus": 0
+        }
+      ]
+    },
+    "expected": {
+      "totals": {
+        "p1": 3345000,
+        "p2": 1882000,
+        "p3": 1673000,
+        "p4": 1045000,
+        "p5": 669000,
+        "p6": 1882000,
+        "p7": 627000,
+        "p8": 1223000
+      },
+      "poolManager": 0,
+      "poolRest": 12345678,
+      "unallocated": 0,
+      "totalPaid": 12346000,
+      "roundingDiff": 322,
+      "soWarning": 0
+    }
+  },
+  {
+    "ten": "Hai quản lý chia 30% theo trọng số",
+    "input": {
+      "fund": 1000000,
+      "managerSharePct": 30,
+      "rounding": 1000,
+      "people": [
+        {
+          "id": "p1",
+          "name": "Người 1",
+          "hours": 8,
+          "coef": 1,
+          "isManager": false,
+          "bonus": 0
+        },
+        {
+          "id": "p2",
+          "name": "Người 2",
+          "hours": 8,
+          "coef": 2,
+          "isManager": true,
+          "bonus": 0
+        },
+        {
+          "id": "p3",
+          "name": "Người 3",
+          "hours": 4,
+          "coef": 1,
+          "isManager": false,
+          "bonus": 0
+        },
+        {
+          "id": "p4",
+          "name": "Người 4",
+          "hours": 8,
+          "coef": 1,
+          "isManager": true,
+          "bonus": 0
+        }
+      ]
+    },
+    "expected": {
+      "totals": {
+        "p1": 467000,
+        "p2": 200000,
+        "p3": 233000,
+        "p4": 100000
+      },
+      "poolManager": 300000.0,
+      "poolRest": 700000.0,
+      "unallocated": 0,
+      "totalPaid": 1000000,
+      "roundingDiff": 0,
+      "soWarning": 0
+    }
+  },
+  {
+    "ten": "Quản lý 0 giờ, quay về chia chung",
+    "input": {
+      "fund": 90000,
+      "managerSharePct": 25,
+      "rounding": 1000,
+      "people": [
+        {
+          "id": "p1",
+          "name": "Người 1",
+          "hours": 0,
+          "coef": 1.5,
+          "isManager": true,
+          "bonus": 0
+        },
+        {
+          "id": "p2",
+          "name": "Người 2",
+          "hours": 8,
+          "coef": 1,
+          "isManager": false,
+          "bonus": 0
+        },
+        {
+          "id": "p3",
+          "name": "Người 3",
+          "hours": 4,
+          "coef": 1,
+          "isManager": false,
+          "bonus": 0
+        }
+      ]
+    },
+    "expected": {
+      "totals": {
+        "p1": 0,
+        "p2": 60000,
+        "p3": 30000
+      },
+      "poolManager": 0,
+      "poolRest": 90000,
+      "unallocated": 0,
+      "totalPaid": 90000,
+      "roundingDiff": 0,
+      "soWarning": 1
+    }
+  },
+  {
+    "ten": "Tất cả 0 giờ, giữ nguyên quỹ chưa chia",
+    "input": {
+      "fund": 125000,
+      "managerSharePct": 0,
+      "rounding": 1000,
+      "people": [
+        {
+          "id": "p1",
+          "name": "Người 1",
+          "hours": 0,
+          "coef": 1,
+          "isManager": false,
+          "bonus": 0
+        },
+        {
+          "id": "p2",
+          "name": "Người 2",
+          "hours": 0,
+          "coef": 1,
+          "isManager": false,
+          "bonus": 0
+        }
+      ]
+    },
+    "expected": {
+      "totals": {
+        "p1": 0,
+        "p2": 0
+      },
+      "poolManager": 0,
+      "poolRest": 125000,
+      "unallocated": 125000,
+      "totalPaid": 0,
+      "roundingDiff": 0,
+      "soWarning": 1
+    }
+  },
+  {
+    "ten": "Thử việc hệ số 0",
+    "input": {
+      "fund": 62500,
+      "managerSharePct": 0,
+      "rounding": 1000,
+      "people": [
+        {
+          "id": "p1",
+          "name": "Người 1",
+          "hours": 8,
+          "coef": 0,
+          "isManager": false,
+          "bonus": 0
+        },
+        {
+          "id": "p2",
+          "name": "Người 2",
+          "hours": 8,
+          "coef": 1,
+          "isManager": false,
+          "bonus": 0
+        }
+      ]
+    },
+    "expected": {
+      "totals": {
+        "p1": 0,
+        "p2": 63000
+      },
+      "poolManager": 0,
+      "poolRest": 62500,
+      "unallocated": 0,
+      "totalPaid": 63000,
+      "roundingDiff": 500,
+      "soWarning": 0
+    }
+  },
+  {
+    "ten": "Cộng thưởng riêng trước khi làm tròn",
+    "input": {
+      "fund": 20800,
+      "managerSharePct": 0,
+      "rounding": 1000,
+      "people": [
+        {
+          "id": "p1",
+          "name": "Người 1",
+          "hours": 8,
+          "coef": 1,
+          "isManager": false,
+          "bonus": 200
+        },
+        {
+          "id": "p2",
+          "name": "Người 2",
+          "hours": 8,
+          "coef": 1,
+          "isManager": false,
+          "bonus": 0
+        },
+        {
+          "id": "p3",
+          "name": "Người 3",
+          "hours": 0,
+          "coef": 1,
+          "isManager": false,
+          "bonus": 1750
+        }
+      ]
+    },
+    "expected": {
+      "totals": {
+        "p1": 11000,
+        "p2": 10000,
+        "p3": 2000
+      },
+      "poolManager": 0,
+      "poolRest": 20800,
+      "unallocated": 0,
+      "totalPaid": 23000,
+      "roundingDiff": 250,
+      "soWarning": 0
+    }
+  },
+  {
+    "ten": "Làm tròn từng người tới 500 đồng",
+    "input": {
+      "fund": 12000,
+      "managerSharePct": 0,
+      "rounding": 500,
+      "people": [
+        {
+          "id": "p1",
+          "name": "Người 1",
+          "hours": 8,
+          "coef": 1,
+          "isManager": false,
+          "bonus": 0
+        },
+        {
+          "id": "p2",
+          "name": "Người 2",
+          "hours": 3,
+          "coef": 1,
+          "isManager": false,
+          "bonus": 0
+        }
+      ]
+    },
+    "expected": {
+      "totals": {
+        "p1": 8500,
+        "p2": 3500
+      },
+      "poolManager": 0,
+      "poolRest": 12000,
+      "unallocated": 0,
+      "totalPaid": 12000,
+      "roundingDiff": 0,
+      "soWarning": 0
+    }
+  },
+  {
+    "ten": "Không làm tròn theo bội, vẫn làm tròn đồng",
+    "input": {
+      "fund": 10001,
+      "managerSharePct": 0,
+      "rounding": 0,
+      "people": [
+        {
+          "id": "p1",
+          "name": "Người 1",
+          "hours": 8,
+          "coef": 1,
+          "isManager": false,
+          "bonus": 0
+        },
+        {
+          "id": "p2",
+          "name": "Người 2",
+          "hours": 8,
+          "coef": 1,
+          "isManager": false,
+          "bonus": 0
+        }
+      ]
+    },
+    "expected": {
+      "totals": {
+        "p1": 5001,
+        "p2": 5001
+      },
+      "poolManager": 0,
+      "poolRest": 10001,
+      "unallocated": 0,
+      "totalPaid": 10002,
+      "roundingDiff": 1,
+      "soWarning": 0
+    }
+  },
+  {
+    "ten": "Quỹ 0 chỉ trả thưởng riêng",
+    "input": {
+      "fund": 0,
+      "managerSharePct": 20,
+      "rounding": 1000,
+      "people": [
+        {
+          "id": "p1",
+          "name": "Người 1",
+          "hours": 0,
+          "coef": 1,
+          "isManager": false,
+          "bonus": 2500
+        },
+        {
+          "id": "p2",
+          "name": "Người 2",
+          "hours": 5,
+          "coef": 1,
+          "isManager": true,
+          "bonus": 1499
+        }
+      ]
+    },
+    "expected": {
+      "totals": {
+        "p1": 3000,
+        "p2": 1000
+      },
+      "poolManager": 0.0,
+      "poolRest": 0.0,
+      "unallocated": 0,
+      "totalPaid": 4000,
+      "roundingDiff": 1,
+      "soWarning": 0
+    }
+  },
+  {
+    "ten": "Đúng nửa nghìn làm tròn lên cho từng người",
+    "input": {
+      "fund": 21000,
+      "managerSharePct": 0,
+      "rounding": 1000,
+      "people": [
+        {
+          "id": "p1",
+          "name": "Người 1",
+          "hours": 8,
+          "coef": 1,
+          "isManager": false,
+          "bonus": 0
+        },
+        {
+          "id": "p2",
+          "name": "Người 2",
+          "hours": 8,
+          "coef": 1,
+          "isManager": false,
+          "bonus": 0
+        }
+      ]
+    },
+    "expected": {
+      "totals": {
+        "p1": 11000,
+        "p2": 11000
+      },
+      "poolManager": 0,
+      "poolRest": 21000,
+      "unallocated": 0,
+      "totalPaid": 22000,
+      "roundingDiff": 1000,
+      "soWarning": 0
+    }
+  },
+  {
+    "ten": "Giờ âm tính bằng 0",
+    "input": {
+      "fund": 12000,
+      "managerSharePct": 0,
+      "rounding": 1000,
+      "people": [
+        {
+          "id": "p1",
+          "name": "Người 1",
+          "hours": -3,
+          "coef": 2,
+          "isManager": false,
+          "bonus": 0
+        },
+        {
+          "id": "p2",
+          "name": "Người 2",
+          "hours": 8,
+          "coef": 1,
+          "isManager": false,
+          "bonus": 0
+        }
+      ]
+    },
+    "expected": {
+      "totals": {
+        "p1": 0,
+        "p2": 12000
+      },
+      "poolManager": 0,
+      "poolRest": 12000,
+      "unallocated": 0,
+      "totalPaid": 12000,
+      "roundingDiff": 0,
+      "soWarning": 1
+    }
+  },
+  {
+    "ten": "Giờ NaN tính bằng 0",
+    "input": {
+      "fund": 21000,
+      "managerSharePct": 0,
+      "rounding": 1000,
+      "people": [
+        {
+          "id": "p1",
+          "name": "Người 1",
+          "hours": 8,
+          "coef": 1,
+          "isManager": false,
+          "bonus": 0
+        },
+        {
+          "id": "p2",
+          "name": "Người 2",
+          "hours": "NaN",
+          "coef": 1,
+          "isManager": false,
+          "bonus": 0
+        }
+      ]
+    },
+    "expected": {
+      "totals": {
+        "p1": 21000,
+        "p2": 0
+      },
+      "poolManager": 0,
+      "poolRest": 21000,
+      "unallocated": 0,
+      "totalPaid": 21000,
+      "roundingDiff": 0,
+      "soWarning": 1
+    }
+  },
+  {
+    "ten": "Một người nhận toàn quỹ",
+    "input": {
+      "fund": 87654,
+      "managerSharePct": 0,
+      "rounding": 1000,
+      "people": [
+        {
+          "id": "p1",
+          "name": "Người 1",
+          "hours": 8,
+          "coef": 1,
+          "isManager": false,
+          "bonus": 0
+        }
+      ]
+    },
+    "expected": {
+      "totals": {
+        "p1": 88000
+      },
+      "poolManager": 0,
+      "poolRest": 87654,
+      "unallocated": 0,
+      "totalPaid": 88000,
+      "roundingDiff": 346,
+      "soWarning": 0
+    }
+  },
+  {
+    "ten": "Chỉ có quản lý, phần còn lại chưa chia",
+    "input": {
+      "fund": 100001,
+      "managerSharePct": 25,
+      "rounding": 1000,
+      "people": [
+        {
+          "id": "p1",
+          "name": "Người 1",
+          "hours": 8,
+          "coef": 2,
+          "isManager": true,
+          "bonus": 0
+        }
+      ]
+    },
+    "expected": {
+      "totals": {
+        "p1": 25000
+      },
+      "poolManager": 25000.25,
+      "poolRest": 75000.75,
+      "unallocated": 75000.75,
+      "totalPaid": 25000,
+      "roundingDiff": -0.25,
+      "soWarning": 1
+    }
+  },
+  {
+    "ten": "Nhóm thường 0 giờ vẫn nhận thưởng riêng",
+    "input": {
+      "fund": 200000,
+      "managerSharePct": 40,
+      "rounding": 1000,
+      "people": [
+        {
+          "id": "p1",
+          "name": "Người 1",
+          "hours": 8,
+          "coef": 2,
+          "isManager": true,
+          "bonus": 0
+        },
+        {
+          "id": "p2",
+          "name": "Người 2",
+          "hours": 0,
+          "coef": 1,
+          "isManager": false,
+          "bonus": 7000
+        }
+      ]
+    },
+    "expected": {
+      "totals": {
+        "p1": 80000,
+        "p2": 7000
+      },
+      "poolManager": 80000.0,
+      "poolRest": 120000.0,
+      "unallocated": 120000.0,
+      "totalPaid": 87000,
+      "roundingDiff": 0.0,
+      "soWarning": 1
+    }
+  },
+  {
+    "ten": "Quản lý nhận 100%, nhóm còn lại không có quỹ",
+    "input": {
+      "fund": 45678,
+      "managerSharePct": 100,
+      "rounding": 1000,
+      "people": [
+        {
+          "id": "p1",
+          "name": "Người 1",
+          "hours": 8,
+          "coef": 2,
+          "isManager": true,
+          "bonus": 0
+        },
+        {
+          "id": "p2",
+          "name": "Người 2",
+          "hours": 0,
+          "coef": 1,
+          "isManager": false,
+          "bonus": 0
+        }
+      ]
+    },
+    "expected": {
+      "totals": {
+        "p1": 46000,
+        "p2": 0
+      },
+      "poolManager": 45678.0,
+      "poolRest": 0.0,
+      "unallocated": 0,
+      "totalPaid": 46000,
+      "roundingDiff": 322,
+      "soWarning": 0
+    }
+  },
+  {
+    "ten": "Không có quản lý, có đặt tỷ lệ",
+    "input": {
+      "fund": 33333,
+      "managerSharePct": 10,
+      "rounding": 1000,
+      "people": [
+        {
+          "id": "p1",
+          "name": "Người 1",
+          "hours": 8,
+          "coef": 1,
+          "isManager": false,
+          "bonus": 0
+        },
+        {
+          "id": "p2",
+          "name": "Người 2",
+          "hours": 8,
+          "coef": 1,
+          "isManager": false,
+          "bonus": 0
+        },
+        {
+          "id": "p3",
+          "name": "Người 3",
+          "hours": 8,
+          "coef": 1,
+          "isManager": false,
+          "bonus": 0
+        }
+      ]
+    },
+    "expected": {
+      "totals": {
+        "p1": 11000,
+        "p2": 11000,
+        "p3": 11000
+      },
+      "poolManager": 0,
+      "poolRest": 33333,
+      "unallocated": 0,
+      "totalPaid": 33000,
+      "roundingDiff": -333,
+      "soWarning": 1
+    }
+  },
+  {
+    "ten": "Hệ số âm tính bằng 0",
+    "input": {
+      "fund": 40000,
+      "managerSharePct": 0,
+      "rounding": 1000,
+      "people": [
+        {
+          "id": "p1",
+          "name": "Người 1",
+          "hours": 4,
+          "coef": -1,
+          "isManager": false,
+          "bonus": 0
+        },
+        {
+          "id": "p2",
+          "name": "Người 2",
+          "hours": 8,
+          "coef": 1,
+          "isManager": false,
+          "bonus": 0
+        }
+      ]
+    },
+    "expected": {
+      "totals": {
+        "p1": 0,
+        "p2": 40000
+      },
+      "poolManager": 0,
+      "poolRest": 40000,
+      "unallocated": 0,
+      "totalPaid": 40000,
+      "roundingDiff": 0,
+      "soWarning": 1
+    }
+  },
+  {
+    "ten": "Hệ số NaN tính bằng 0",
+    "input": {
+      "fund": 40000,
+      "managerSharePct": 0,
+      "rounding": 1000,
+      "people": [
+        {
+          "id": "p1",
+          "name": "Người 1",
+          "hours": 8,
+          "coef": 1,
+          "isManager": false,
+          "bonus": 0
+        },
+        {
+          "id": "p2",
+          "name": "Người 2",
+          "hours": 4,
+          "coef": "NaN",
+          "isManager": false,
+          "bonus": 0
+        }
+      ]
+    },
+    "expected": {
+      "totals": {
+        "p1": 40000,
+        "p2": 0
+      },
+      "poolManager": 0,
+      "poolRest": 40000,
+      "unallocated": 0,
+      "totalPaid": 40000,
+      "roundingDiff": 0,
+      "soWarning": 1
+    }
+  },
+  {
+    "ten": "Tỷ lệ lẻ, hai nhóm có giờ lẻ",
+    "input": {
+      "fund": 123457,
+      "managerSharePct": 12.5,
+      "rounding": 0,
+      "people": [
+        {
+          "id": "p1",
+          "name": "Người 1",
+          "hours": 2.5,
+          "coef": 1.2,
+          "isManager": false,
+          "bonus": 100
+        },
+        {
+          "id": "p2",
+          "name": "Người 2",
+          "hours": 3.25,
+          "coef": 1.5,
+          "isManager": true,
+          "bonus": 0
+        },
+        {
+          "id": "p3",
+          "name": "Người 3",
+          "hours": 8,
+          "coef": 1,
+          "isManager": false,
+          "bonus": 0
+        }
+      ]
+    },
+    "expected": {
+      "totals": {
+        "p1": 29561,
+        "p2": 15432,
+        "p3": 78564
+      },
+      "poolManager": 15432.125,
+      "poolRest": 108024.875,
+      "unallocated": 0,
+      "totalPaid": 123557,
+      "roundingDiff": 0,
+      "soWarning": 0
+    }
+  },
+  {
+    "ten": "Quản lý 0 giờ và cả nhóm 0 giờ",
+    "input": {
+      "fund": 50000,
+      "managerSharePct": 20,
+      "rounding": 1000,
+      "people": [
+        {
+          "id": "p1",
+          "name": "Người 1",
+          "hours": 0,
+          "coef": 2,
+          "isManager": true,
+          "bonus": 0
+        },
+        {
+          "id": "p2",
+          "name": "Người 2",
+          "hours": 0,
+          "coef": 1,
+          "isManager": false,
+          "bonus": 0
+        }
+      ]
+    },
+    "expected": {
+      "totals": {
+        "p1": 0,
+        "p2": 0
+      },
+      "poolManager": 0,
+      "poolRest": 50000,
+      "unallocated": 50000,
+      "totalPaid": 0,
+      "roundingDiff": 0,
+      "soWarning": 2
+    }
+  },
+  {
+    "ten": "Danh sách trống vẫn còn quỹ",
+    "input": {
+      "fund": 15000,
+      "managerSharePct": 0,
+      "rounding": 1000,
+      "people": []
+    },
+    "expected": {
+      "totals": {},
+      "poolManager": 0,
+      "poolRest": 15000,
+      "unallocated": 15000,
+      "totalPaid": 0,
+      "roundingDiff": 0,
+      "soWarning": 1
+    }
+  },
+  {
+    "ten": "Đúng nửa bước 500 đồng",
+    "input": {
+      "fund": 8500,
+      "managerSharePct": 0,
+      "rounding": 500,
+      "people": [
+        {
+          "id": "p1",
+          "name": "Người 1",
+          "hours": 8,
+          "coef": 1,
+          "isManager": false,
+          "bonus": 0
+        },
+        {
+          "id": "p2",
+          "name": "Người 2",
+          "hours": 8,
+          "coef": 1,
+          "isManager": false,
+          "bonus": 0
+        }
+      ]
+    },
+    "expected": {
+      "totals": {
+        "p1": 4500,
+        "p2": 4500
+      },
+      "poolManager": 0,
+      "poolRest": 8500,
+      "unallocated": 0,
+      "totalPaid": 9000,
+      "roundingDiff": 500,
+      "soWarning": 0
+    }
+  },
+  {
+    "ten": "Quỹ 0 và 0 giờ không cảnh báo thiếu trọng số",
+    "input": {
+      "fund": 0,
+      "managerSharePct": 0,
+      "rounding": 1000,
+      "people": [
+        {
+          "id": "p1",
+          "name": "Người 1",
+          "hours": 0,
+          "coef": 1,
+          "isManager": false,
+          "bonus": 0
+        }
+      ]
+    },
+    "expected": {
+      "totals": {
+        "p1": 0
+      },
+      "poolManager": 0,
+      "poolRest": 0,
+      "unallocated": 0,
+      "totalPaid": 0,
+      "roundingDiff": 0,
+      "soWarning": 0
+    }
+  }
+]

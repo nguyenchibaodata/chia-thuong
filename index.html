@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Chia Thưởng</title>
+  <link rel="stylesheet" href="./css/style.css">
+  <script src="./js/config.js" defer></script>
+  <script src="./js/calc.js" defer></script>
+  <script src="./js/store.js" defer></script>
+  <script src="./js/export.js" defer></script>
+  <script src="./js/app.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" async></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" async></script>
+</head>
+<body>
+  <header><div class="wrap head">
+    <button type="button" class="brand plain" data-go="home" aria-label="Chia Thưởng, về tổng quan">
+      <svg viewBox="0 0 40 40" width="39" height="39" aria-hidden="true">
+        <rect width="40" height="40" rx="13" fill="var(--primary)"/>
+        <g fill="var(--on-primary)">
+          <path d="M18 8a12 12 0 1 0 13 14H18Z"/>
+          <path d="M21 7v12h12A12 12 0 0 0 21 7" opacity=".75"/>
+        </g>
+      </svg>Chia Thưởng
+    </button>
+    <nav aria-label="Chức năng chính"></nav>
+    <div class="tools">
+      <div class="theme">
+        <button id="theme" class="plain" aria-label="Đổi giao diện" aria-expanded="false"></button>
+        <div id="themes" class="popup" hidden></div>
+      </div>
+      <button class="soft" id="account" data-act="account" hidden>Đăng nhập</button>
+    </div>
+  </div></header>
+  <main class="wrap" id="main"><p>Đang mở sổ thưởng…</p></main>
+  <footer class="wrap"><span id="storage"></span><div class="actions">
+    <button class="plain" data-act="backup">Sao lưu dữ liệu</button>
+    <button class="plain" data-act="guide">Hướng dẫn</button>
+  </div></footer>
+  <input hidden type="file" id="json" accept=".json,application/json">
+  <dialog id="dialog" aria-labelledby="dialogTitle"></dialog>
+  <div id="toast" role="status" hidden></div>
+  <div id="print"></div>
+  <noscript>Vui lòng bật JavaScript để dùng Chia Thưởng.</noscript>
+</body>
+</html>
