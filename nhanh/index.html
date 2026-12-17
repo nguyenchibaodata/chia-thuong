@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chia tip nhanh</title>
+  <link rel="stylesheet" href="nhanh.css">
+  <script src="../js/calc.js" defer></script>
+  <script src="nhanh.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" rx="12" fill="#08764f"/>
+        <g fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 16h19v6a8 8 0 0 1-8 8h-3a8 8 0 0 1-8-8zM28 18h1a4 4 0 0 1 0 8h-2M15 12l1-3m5 3 1-3"/>
+        </g>
+      </svg>
+      <h1>Chia tip nhanh</h1>
+    </div>
+    <label class="theme">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 1 0 18z"/></svg>
+      <select id="theme" aria-label="Giao diện">
+        <option value="auto">Theo máy</option><option value="light">Sáng</option><option value="dark">Tối</option>
+      </select>
+    </label>
+    <p>Nhập tiền và danh sách để chia tip gửi nhóm.</p>
+  </header>
+  <main>
+    <section aria-label="Nhập thông tin">
+      <div class="fund">
+        <label for="fund">Tổng tiền cần chia</label>
+        <div><input id="fund" inputmode="numeric" placeholder="0" autocomplete="off" aria-describedby="currency"><span id="currency">đ</span></div>
+        <svg viewBox="0 0 116 90" class="coins" aria-hidden="true">
+          <defs>
+            <g id="coin" stroke="#076646" stroke-width="2">
+              <path d="M0 9v9a23 9 0 0 0 46 0V9" fill="#47b585"/>
+              <path d="M8 16v8m6-6v8m6-8v8" stroke="#168460"/>
+              <ellipse cx="23" cy="9" rx="23" ry="9" fill="#abf1cd"/>
+              <ellipse cx="23" cy="9" rx="14" ry="5" stroke="#50b489" fill="none"/>
+            </g>
+          </defs>
+          <ellipse cx="58" cy="76" rx="54" ry="10" fill="#08764f" opacity=".14"/>
+          <use href="#coin" x="54" y="48"/><use href="#coin" x="54" y="37"/>
+          <use href="#coin" x="54" y="26"/><use href="#coin" x="54" y="15"/>
+          <use href="#coin" x="17" y="55"/><use href="#coin" x="17" y="44"/>
+          <path fill="#179967" d="M31 8q1 11 11 12-10 1-11 12-1-11-11-12 10-1 11-12M10 32q1 7 7 8-6 1-7 8-1-7-7-8 6-1 7-8M104 1q1 7 7 8-6 1-7 8-1-7-7-8 6-1 7-8"/>
+        </svg>
+      </div>
+      <div class="switch" role="group" aria-label="Cách chia">
+        <button id="equal" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14M5 15h14"/></svg>Chia đều
+        </button>
+        <button id="hourly" aria-pressed="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Theo giờ làm
+        </button>
+      </div>
+      <div class="row">
+        <h2>Danh sách</h2>
+        <button id="paste" aria-expanded="false" aria-controls="batch">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5H5v16h14V5h-3M9 11h6m-6 4h4"/><rect x="8" y="3" width="8" height="4" rx="1"/></svg>Dán danh sách
+        </button>
+      </div>
+      <div id="batch" hidden>
+        <textarea id="lines" rows="4" aria-label="Mỗi dòng một người" placeholder="Minh Anh 8&#10;Lan 7,5"></textarea>
+        <p id="pasteError" role="alert"></p>
+        <div class="row"><button id="cancel">Hủy</button><button id="insert" class="primary">Thêm vào danh sách</button></div>
+      </div>
+      <div id="people"></div>
+      <template id="person">
+        <div class="person">
+          <input class="name" placeholder="Tên" autocomplete="off">
+          <input class="hours" inputmode="decimal" placeholder="Giờ" autocomplete="off">
+          <button class="remove"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+        </div>
+      </template>
+      <button id="add"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>Thêm người</button>
+      <div class="row options">
+        <label>Làm tròn
+          <select id="rounding">
+            <option value="1000">1.000</option><option value="500">500</option><option value="0">Không</option>
+          </select>
+        </label>
+        <button id="reset">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M4 10a8 8 0 1 1 1 7"/></svg>Làm mới
+        </button>
+      </div>
+      <p id="storage" role="status"></p>
+    </section>
+    <section aria-labelledby="resultTitle">
+      <div class="row"><h2 id="resultTitle">Kết quả</h2><span id="count"></span></div>
+      <div id="cards"></div>
+      <div aria-live="polite">
+        <p id="summary"></p>
+        <p id="note"></p>
+      </div>
+      <label class="shop">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v9h16v-9M2 9l3-6h14l3 6a3.34 3.34 0 0 1-6.67 0 3.34 3.34 0 0 1-6.66 0A3.34 3.34 0 0 1 2 9ZM9 21v-6h6v6"/></svg>
+        <input id="shop" placeholder="Tên quán, tùy chọn" aria-label="Tên quán, tùy chọn">
+      </label>
+      <div class="exports">
+        <button class="primary" id="image" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Tải ảnh gửi Zalo
+        </button>
+        <button id="copy" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></svg>Sao chép chữ
+        </button>
+      </div>
+      <p id="status" role="status"></p>
+      <textarea id="manual" readonly hidden rows="6" aria-label="Văn bản để sao chép"></textarea>
+    </section>
+  </main>
+  <footer>Cần quản lý nhiều kỳ, vai trò, xuất Excel? <a href="../">→ Bản đầy đủ</a></footer>
+</body>
+</html>
