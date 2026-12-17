@@ -139,8 +139,16 @@ summary{font-weight:600;color:var(--accent)}
 .payable{color:var(--accent)}
 .track{display:block;height:5px;margin-top:6px;background:var(--track);border-radius:6px;overflow:hidden}
 .track div{height:100%;background:var(--bar);border-radius:inherit}
-.totals{border-top:1px solid var(--line);padding-top:16px}
-.totals .actions{width:100%}
+#sum{padding:14px 0}
+.totals{position:sticky;bottom:calc(66px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line);padding:10px 0;gap:6px;box-shadow:0 -10px 13px -10px var(--shadow)}
+.totals strong{color:var(--accent)}
+.totals .actions{gap:6px}
+.pay input{scroll-margin-block:100px 180px}
+@media(max-width:519px){
+ .totals button{font-size:14px;padding-inline:10px}
+ .totals .icon{display:none}
+ .totals strong{font-size:15px}
+}
 .totals button{flex:auto}
 .choose{width:min(100%,450px)}
 dialog{border-radius:20px;padding:0;width:min(460px,calc(100% - 30px));background:var(--surface);color:var(--ink);border:1px solid var(--line)}
@@ -174,7 +182,7 @@ dialog .steps li{padding:8px;border:0}
  .hero p{font-size:17px}
  .art{width:40%;max-width:410px}
  .guide{margin-top:34px}
- .steps{grid-template-columns:repeat(5,1fr);gap:14px}
+ .guide .steps{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
  .guide .steps li{display:flex;flex-direction:column;padding:18px 14px}
  .guide .steps li div{margin-bottom:16px;justify-content:space-between}
  .steps small{position:static;align-self:flex-start}
@@ -212,7 +220,7 @@ dialog .steps li{padding:8px;border:0}
  .hours input{width:82px}
  .bonus input{width:122px}
  .payable,.share{white-space:nowrap}
- .totals{padding-top:20px}
+ .totals{bottom:0;padding-top:16px}
  .record{grid-template-columns:1fr 110px 160px auto;gap:24px}
  .record button{padding-inline:16px}
 }
@@ -229,6 +237,19 @@ dialog .steps li{padding:8px;border:0}
  #account{font-size:12px}
  .record .actions button,.totals button{padding-inline:7px;font-size:13px}
  .metrics small{font-size:12px}
+}
+@media(max-width:759px){
+ .steps li{position:relative}
+ .steps small{top:14px;right:16px}
+ .steps b{padding-right:25px}
+ nav button{font-size:clamp(10px,3.05vw,13px)}
+}
+@media(min-width:760px) and (max-width:989px){
+ .guide .steps{gap:9px}
+ .guide .steps li{padding:14px 10px}
+}
+@media(min-width:990px){
+ .pay .name,.pay .role{overflow-wrap:anywhere}
 }
 @page{size:A4 portrait;margin:15mm}
 @media print{

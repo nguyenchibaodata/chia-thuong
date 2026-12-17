@@ -218,8 +218,10 @@
   }
   function employeeForm(id) {
     const e = employees().find(e => e.id === id), locked = lockedIds();
+    const oldRole = e && roleOf(e);
+    const roleId = oldRole?.sort < 0 ? roles().find(r => r.sort === -oldRole.sort-1)?.id : oldRole?.id;
     modal(e?'Sửa nhân viên':'Thêm nhân viên',textField('Họ và tên',e?.name)+`
-      <label>Vai trò<select name="role_id" required>${options(roles(),e?.role_id || roles()[2].id)}</select></label>
+      <label>Vai trò<select name="role_id" required>${options(roles(),roleId || roles()[2].id)}</select></label>
       <label>Ghi chú<textarea name="note" rows="2" maxlength="500">${esc(e?.note)}</textarea></label>
       ${e?`<label class="check"><input name="active" type="checkbox" ${e.active?'checked':''}>Đang làm việc</label>
         <small>Bỏ chọn để cho nghỉ việc. Các kỳ cũ vẫn được giữ.</small>`:''}
@@ -237,7 +239,7 @@
   function roleForm(id) {
     const role = roles().find(r=>r.id === id);
     modal(role?'Sửa vai trò':'Thêm vai trò',textField('Tên vai trò',role?.name)+`
-      <label>Hệ số<input name="coef" inputmode="decimal" required value="${number(role?.coef ?? 1)}"></label>
+      <label>Hệ số<input name="coef" inputmode="decimal" required value="${decimalInput(role?.coef ?? 1)}"></label>
       <label class="check"><input type="checkbox" name="manager" ${role?.is_manager?'checked':''}>Thuộc nhóm quản lý</label>
       <small>Áp dụng cho kỳ mới và kỳ nháp. Kỳ đã chốt giữ hệ số cũ.</small>`,'Lưu vai trò',async f => {
         const next = structuredClone(db);
@@ -249,7 +251,7 @@
         if (!old) next.roles.push({...values,id:S.id(),store_id:shop.id,sort:roles().length});
         else if (affected.some(e => locked.has(e.id)) && Object.keys(values).some(k => old[k] !== values[k])) {
           const newRole = {...old,...values,id:S.id()};
-          old.sort = -1;
+          old.sort = -1 - old.sort;
           next.roles.push(newRole);
           for (const e of affected) if (e.active || !locked.has(e.id)) {
             updateEmployee(next,e,{...e,role_id:newRole.id},locked);
@@ -271,6 +273,9 @@
     return heading('Lịch sử',btn('new','Chia thưởng kỳ mới','primary','plus'))+
       (ps.length?historyList(ps):'<p>Các kỳ đã lưu sẽ xuất hiện tại đây.</p>');
   }
+  function decimalInput(n) {
+    return n.toLocaleString('vi-VN',{ useGrouping:false, maximumFractionDigits:6 });
+  }
   function decimal(s) {
     const v = String(s).trim();
     return /^\d+(?:[.,]\d{0,6})?$/.test(v) && +v.replace(',','.') <= Number.MAX_SAFE_INTEGER ? +v.replace(',','.') : NaN;
@@ -278,7 +283,7 @@
   function parseMoney(s) {
     const v = s.trim();
     if (!v) return 0;
-    if (!/^(?:\d+|\d{1,3}(?:\.\d{3})+)$/.test(v)) return NaN;
+    if (!/^[\d.]+$/.test(v)) return NaN;
     const n = Number(v.replaceAll('.',''));
     return Number.isSafeInteger(n)?n:NaN;
   }
@@ -296,7 +301,7 @@
   function table({people,result:r},editing=false) {
     const input = (key,i,person) => `<input aria-label="${key==='hours'?'Giờ công':'Thưởng riêng'} của ${esc(person.name)}"
       data-key="${key}" data-index="${i}" inputmode="${key==='hours'?'decimal':'numeric'}"
-      placeholder="0" value="${person[key]?number(person[key]):''}">`;
+      placeholder="0" value="${person[key]?(key==='hours'?decimalInput(person[key]):number(person[key])):''}">`;
     return `<table class="pay"><thead><tr><th>Tên</th><th>Vai trò</th><th>Hệ số</th><th>Giờ</th><th>Phần chia</th><th>Thưởng riêng</th><th>Thực nhận</th></tr></thead>
       <tbody>${people.map((v,i) => `<tr>
       <td class="name">${initial(v.name)}<b>${esc(v.name)}</b></td><td class="role">${esc(v.role)}</td>
@@ -327,13 +332,15 @@
         <h2>Giờ công và tiền thưởng (${r.rows.length})</h2>${locked?'':btn('paste','Dán từ Excel','soft','copy')}</div>
         <p>Thưởng riêng cộng thêm ngoài quỹ. Chỉ làm tròn thực nhận sau khi cộng.</p>
         ${table(data,!locked)}
-        <div class="line totals"><span id="sum"></span><div class="actions">
+        <div id="sum"></div>
+        <div class="line totals"><span><small>Đã chia</small><strong id="liveTotal"></strong></span><div class="actions">
         ${locked?btn('unlock','Mở lại kỳ','outline')+btn('output','Xuất kết quả','primary','output',p.id)
           :btn('save','Lưu nháp','outline','file')+btn('lock','Chốt kỳ','primary','lock')}</div></div>
       </section>`;
   }
   function totals(r) {
     $('#sum').textContent = number(r.rows.reduce((s,v)=>s+v.hours,0))+' giờ · Thưởng riêng '+money(sumBonus(r));
+    $('#liveTotal').textContent = $('[aria-invalid="true"]')?'—':money(r.totalPaid);
   }
   function refresh() {
     const {p,result:r} = calculate(draft);
@@ -393,7 +400,7 @@
         check(matches.size,'Chưa có tên nào khớp với giờ hợp lệ.');
         matches.forEach((hours,i) => {
           const el = $('input[data-key="hours"][data-index="'+i+'"]');
-          el.value = number(hours);
+          el.value = decimalInput(hours);
           el.setAttribute('aria-invalid','false');
           draft.entries[i].hours = hours;
         });
@@ -539,6 +546,14 @@
   $('#main').addEventListener('input',e=>{
     if (e.target.dataset.key) editInput(e.target);
   });
+  $('#main').addEventListener('paste',e=>{
+    if (!['fund','bonus'].includes(e.target.dataset.key)) return;
+    const text = e.clipboardData.getData('text').trim();
+    if (!/^(?:\d+|\d{1,3}(?:\.\d{3})+)$/.test(text)) {
+      e.preventDefault();
+      notify('Chỉ dán số tiền nguyên đồng, ví dụ 1.250.000.');
+    }
+  });
   document.addEventListener('change',e=>{
     if (e.target.id==='shops') {selectShop(e.target.value);render();}
     if (e.target.id==='period') {outputId=e.target.value;render();}
@@ -549,6 +564,10 @@
     }
   });
   document.addEventListener('keydown',e=>{
+    if (['fund','bonus'].includes(e.target.dataset.key) && ['.',','].includes(e.key)) {
+      e.preventDefault();
+      return;
+    }
     if (e.key==='Escape') toggleTheme(false);
     if (!['Tab','Enter'].includes(e.key) || e.target.dataset.index===undefined) return;
     const {key,index} = e.target.dataset;
@@ -558,7 +577,7 @@
         next>=draft.entries.length ? $(key==='hours'?'input[data-key="bonus"]':'[data-act="save"]'):null);
     if (dest) { e.preventDefault(); dest.focus(); dest.select?.(); }
   });
-  window.addEventListener('beforeunload',e=>{ if (dirty || busy) {e.preventDefault();e.returnValue=true;} });
+  window.addEventListener('beforeunload',e=>{ if (dirty) {e.preventDefault();e.returnValue=true;} });
   window.addEventListener('load',updateTools);
   async function init() {
     let id;
